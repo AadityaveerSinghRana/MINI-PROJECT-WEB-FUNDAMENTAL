@@ -1,101 +1,66 @@
-# BMI Calculator
+# Balance: BMI Calculator
 
-A small, single-page web app that calculates Body Mass Index (BMI) from weight and height and shows the WHO weight category.
+A small, three-page website that calculates Body Mass Index (BMI), explains how to read the result, and documents the method and design choices behind it. The calculator turns weight and height into a BMI value and a category label, and the other pages explain the number and its limits.
+
+## Pages
+
+| Page | File | Purpose |
+|------|------|---------|
+| Calculator | `bmi.html` | Enter weight and height, get a BMI value and category badge |
+| BMI guide | `guide.html` | Explains the formula, the adult categories and the limitations of BMI |
+| About & method | `about.html` | Documents the calculation rules, input limits and color palette |
+
+All pages share the same header (brand link and navigation), a card layout, and a footer. The current page is marked with `aria-current="page"` in the navigation.
 
 ## Project Structure
 
+`guide.html` and `about.html` load the stylesheet as `bmi.css` and link to each other and to `bmi.html` in the same folder, which implies this layout:
+
 ```
 project/
-├── html/
-│   └── bmi.html      # page structure
-├── css/
-│   └── bmi.css       # styling (linked as ../css/bmi.css)
-└── js/
-    └── bmi.js        # logic (loaded as ../js/bmi.js)
+├── bmi.html     # calculator
+├── guide.html   # BMI guide
+├── about.html   # about & method
+├── bmi.css      # shared styles
+└── bmi.js       # calculator logic
 ```
 
-`bmi.html` uses relative paths, so it must sit in a folder next to `css/` and `js/`.
+**To run:** open `bmi.html` in any modern browser. There is no build step or dependency.
 
-**To run:** open `html/bmi.html` in any modern browser. No build step or dependencies are needed.
+> **Check your paths:** the version of `bmi.html` I was given links to `../css/bmi.css` and `../js/bmi.js` and has no shared header or navigation, unlike the other two pages. It looks like an older version. If you keep the flat layout above, update its `<link>` and `<script>` paths and add the shared header and footer.
 
-## HTML (`bmi.html`)
-
-The page is a single `<main class="calculator-card">` with four parts:
-
-| Part | Element | Purpose |
-|------|---------|---------|
-| Header | `<header>` | Title and tagline |
-| Input section | `<section>` | Weight and height fields, Calculate and Reset buttons |
-| Result box | `#resultBox` | Shows the BMI number and category badge (`aria-live="polite"` for screen readers) |
-| Reference table | `.reference-section` | Static table of WHO categories |
+## Calculator (`bmi.html`)
 
 ### Inputs
 
-| ID | Label | Type | Constraints |
-|----|-------|------|-------------|
-| `weightInput` | Weight (in kg) | number | min 1, max 300, step 0.1, required |
-| `heightInput` | Height (in cm) | number | min 30, max 250, step 0.1, required |
+| ID | Label | Constraints |
+|----|-------|-------------|
+| `weightInput` | Weight (in kg) | number, min 1, max 300, step 0.1, required |
+| `heightInput` | Height (in cm) | number, min 30, max 250, step 0.1, required |
 
-### Buttons
+### Controls and result elements
 
-| Class | Text | Handler |
-|-------|------|---------|
-| `.btn-calculate` | Calculate BMI | `onclick="calculateBMI()"` |
-| `.btn-reset` | Reset | `onclick="resetForm()"` |
+| Element | Role |
+|---------|------|
+| `.btn-calculate` | Calls `calculateBMI()` |
+| `.btn-reset` | Calls `resetForm()` |
+| `#resultBox` | Result panel, `aria-live="polite"` so screen readers announce updates |
+| `#bmiValue` | Calculated BMI, shows `--` until calculated |
+| `#categoryBadge` | Category label, styled as a badge |
 
-Both use `type="button"`, so they never submit a form or reload the page.
+Both buttons use `type="button"`, so they never submit a form or reload the page.
 
-### Result elements
+### Calculation rules
 
-| ID | Initial content | Role |
-|----|-----------------|------|
-| `resultBox` | – | Wrapper that can be shown or hidden |
-| `bmiValue` | `--` | Shows the calculated BMI |
-| `categoryBadge` | `--` | Shows the category name as a badge |
+The calculator converts centimetres to metres and applies:
 
-### WHO categories
+```
+BMI = weight (kg) ÷ height (m)²
+```
 
-| Category | BMI range |
-|----------|-----------|
-| Underweight | < 18.5 |
-| Normal weight | 18.5 – 24.9 |
-| Overweight | 25.0 – 29.9 |
-| Obese | ≥ 30.0 |
-
-## CSS (`css/bmi.css`)
-
-The stylesheet needs to cover these selectors:
-
-| Selector | Styles |
-|----------|--------|
-| `.calculator-card` | Centered card (max width, padding, rounded corners, shadow) |
-| `header h1`, `header p` | Title and tagline typography |
-| `.input-group`, `label`, `input` | Stacked label and input layout, focus and invalid states |
-| `.button-group` | Row layout for the two buttons |
-| `.btn-calculate`, `.btn-reset` | Primary and secondary buttons, hover and active states |
-| `.result-box` | Result panel, usually hidden until a result exists |
-| `.result-title`, `.bmi-value` | Label and large BMI number |
-| `.category-badge` | Pill-shaped badge, color varies by category |
-| `.reference-section`, `table`, `th`, `td` | Reference table styling |
-
-Suggested category colors: Underweight – blue, Normal – green, Overweight – orange, Obese – red, usually applied through modifier classes toggled by the JavaScript.
-
-## JavaScript (`js/bmi.js`)
-
-The HTML calls two global functions, so both must be defined at the top level.
-
-### `calculateBMI()`
-
-Runs when Calculate BMI is clicked:
-
-1. Read `weightInput` (kg) and `heightInput` (cm).
-2. Validate that both are numbers within the allowed ranges.
-3. Convert height to metres and compute the BMI.
-4. Write the value (rounded to 1 decimal) into `#bmiValue`.
-5. Pick the category and write it into `#categoryBadge`, updating its style class.
-6. Reveal `#resultBox`.
-
-**Formula:** `BMI = weight (kg) / (height (m) × height (m))`, where `height (m) = height (cm) / 100`.
+- The result is displayed to **one decimal place**.
+- The category is chosen from the **unrounded** value, using the thresholds 18.5, 25 and 30.
+- The input limits (1–300 kg, 30–250 cm) stop empty, non-positive or implausible entries from producing a result.
 
 ```js
 const heightM = heightCm / 100;
@@ -108,15 +73,101 @@ else if (bmi < 30)   category = 'Overweight';
 else                 category = 'Obese';
 ```
 
-Example: 70 kg and 175 cm gives 70 / (1.75 × 1.75) = 22.9, which is Normal weight.
+Example: 70 kg and 175 cm gives 70 ÷ (1.75 × 1.75) = 22.9, which is the normal range.
 
-### `resetForm()`
+### Categories
 
-Runs when Reset is clicked. Clears both inputs, sets `#bmiValue` and `#categoryBadge` back to `--`, removes any category style class, and hides `#resultBox`.
+| Category | BMI range |
+|----------|-----------|
+| Underweight | below 18.5 |
+| Normal weight | 18.5 to below 25 |
+| Overweight | 25 to below 30 |
+| Obese | 30 and above |
 
-## Notes and Limitations
+The guide page names two of these differently: "Healthy range" for Normal weight and "Obesity" for Obese. Pick one set of labels and use it on every page.
 
-- BMI is a general screening indicator. It does not distinguish muscle from fat and is not a medical diagnosis.
-- The WHO adult categories do not apply to children and teenagers, who use age- and sex-specific percentiles.
-- The HTML input limits are only hints, so the JavaScript should validate values itself.
-- WHO also divides underweight and obesity into finer classes; this page shows only the four main ones.
+## BMI guide (`guide.html`)
+
+A static, educational page with these sections:
+
+1. **How BMI is calculated:** the formula and the 70 kg / 175 cm example in a highlighted tile.
+2. **Adult category reference:** four tiles (Underweight, Healthy range, Overweight, Obesity). Each gives the range and a short note suggesting that a healthcare professional can help interpret the result.
+3. **Important limitations:**
+   - BMI does not distinguish muscle from fat or show where body fat is carried.
+   - Age, pregnancy, body composition and health history affect interpretation.
+   - The adult categories should not be used for children or teenagers.
+4. **Disclaimer:** the site is educational and does not provide medical advice.
+
+## About & method (`about.html`)
+
+Documents how the calculator works (the calculation rules above) and explains the visual design.
+
+### Core palette
+
+| Role | Hex | RGB | Reason |
+|------|-----|-----|--------|
+| Page background | `#0B1120` | 11, 17, 32 | Deep navy that separates the page from its cards |
+| Card surface | `#111827` | 17, 24, 39 | Slightly lighter, giving hierarchy without a bright page |
+| Action accent | `#2DD4BF` | 45, 212, 191 | Teal for clickable actions and the active page |
+| Primary text | `#F3F4F6` | 243, 244, 246 | Near-white for strong contrast on dark surfaces |
+
+### Category colors
+
+The about page gives the background RGB for each category. The hex values below are my conversions of those RGB values.
+
+| Category | Tone | Background RGB | Hex |
+|----------|------|----------------|-----|
+| Underweight | Warm yellow | 59, 53, 27 | `#3B351B` |
+| Normal range | Green | 22, 57, 47 | `#16392F` |
+| Overweight | Orange | 69, 48, 27 | `#45301B` |
+| Obesity | Rose | 69, 31, 43 | `#451F2B` |
+
+Design principles from the page:
+
+- The palette is deliberately limited: one dark neutral base, one teal accent, and four muted category colors.
+- Each color is a reusable CSS variable rather than one-off decoration.
+- Category colors are always paired with text labels, so meaning does not depend on color alone.
+- The same category mapping is used in the result badge and the reference table.
+
+## CSS (`bmi.css`)
+
+One stylesheet is shared by all three pages. Selectors used across the HTML:
+
+| Selector | Used for |
+|----------|----------|
+| `.site-shell` | Outer page wrapper |
+| `.site-header`, `.brand`, `.site-nav` | Header, logo link, navigation (`[aria-current="page"]` marks the active link) |
+| `.content-card` | Main card on the guide and about pages |
+| `.page-heading`, `.eyebrow` | Page title block and small label above the title |
+| `.content-grid`, `.info-tile`, `.formula-tile` | Guide page tiles and the highlighted formula tile |
+| `.palette-list`, `.palette-item`, `.swatch` | Palette rows on the about page |
+| `.swatch-page`, `-surface`, `-accent`, `-text` | Core palette swatches |
+| `.swatch-underweight`, `-normal`, `-overweight`, `-obese` | Category swatches |
+| `.disclaimer`, `.page-footer` | Disclaimer text and footer |
+| `.calculator-card`, `.input-group`, `.button-group`, `.btn-calculate`, `.btn-reset` | Calculator layout and controls |
+| `.result-box`, `.result-title`, `.bmi-value`, `.category-badge` | Result display |
+| `.reference-section` | Category reference table |
+
+## JavaScript (`bmi.js`)
+
+Only the calculator page uses JavaScript. Two global functions must be defined:
+
+- **`calculateBMI()`**: reads both inputs, validates them against the limits, computes the BMI, writes it (one decimal) to `#bmiValue`, writes the category to `#categoryBadge` with the matching category style, and shows `#resultBox`.
+- **`resetForm()`**: clears both inputs, resets `#bmiValue` and `#categoryBadge` to `--`, removes the category style, and hides `#resultBox` again.
+
+## Accessibility
+
+- The navigation has an `aria-label` and marks the current page with `aria-current`.
+- The result box is an `aria-live` region.
+- Category meaning is carried by text labels as well as color.
+- The decorative swatches use `aria-hidden="true"`.
+
+## Limitations
+
+- BMI is a general screening indicator, not a diagnosis.
+- The adult categories do not apply to children and teenagers.
+- This site is educational and does not provide medical advice.
+
+## Source coverage
+
+The HTML for all three pages was provided, so the pages, inputs, ranges, rules, palette values and text above are taken directly from them. `bmi.css` and `bmi.js` were not provided. Their sections list what the HTML requires of them, not their actual contents.
