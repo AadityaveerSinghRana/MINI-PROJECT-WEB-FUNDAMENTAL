@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Review the BMI calculator method and the reason behind its color palette.">
+  <meta name="description" content="Review the BMI calculator method and general health guidance.">
   <title>About &amp; Method | Balance</title>
   <link rel="stylesheet" href="bmi.css">
 </head>
@@ -20,57 +20,44 @@
 
     <main class="content-card">
       <header class="page-heading">
-        <p class="eyebrow">Design with a reason</p>
+        <p class="eyebrow">Method and healthy habits</p>
         <h1>About this calculator</h1>
-        <p>A small, transparent tool with a consistent visual system.</p>
+        <p>A small, transparent screening tool with context for everyday health.</p>
       </header>
 
       <h2>Calculation method</h2>
       <p>The calculator converts centimetres to metres and applies <strong>BMI = weight (kg) ÷ height (m)²</strong>. It displays one decimal place and assigns categories using unrounded thresholds: 18.5, 25, and 30.</p>
       <p>Inputs are limited to 1–300 kg and 30–250 cm to prevent empty, non-positive, or implausible entries from producing a result. The category labels are standard adult screening ranges; BMI is not a diagnosis.</p>
 
-      <h2>Palette decisions (RGB)</h2>
-      <p>The palette is deliberately limited: a dark neutral foundation keeps the original calculator’s focused feel; one teal accent marks navigation and actions; category colors communicate status consistently. Each color has a reusable CSS variable instead of one-off decoration.</p>
-      <div class="palette-list">
-        <div class="palette-item">
-          <span class="swatch swatch-page" aria-hidden="true"></span>
-          <div><strong>Page background · #0B1120</strong><span>RGB (11, 17, 32) — deep navy neutral separates the page from its elevated cards.</span></div>
-        </div>
-        <div class="palette-item">
-          <span class="swatch swatch-surface" aria-hidden="true"></span>
-          <div><strong>Card surface · #111827</strong><span>RGB (17, 24, 39) — a slightly lighter surface creates hierarchy without a bright page.</span></div>
-        </div>
-        <div class="palette-item">
-          <span class="swatch swatch-accent" aria-hidden="true"></span>
-          <div><strong>Action accent · #2DD4BF</strong><span>RGB (45, 212, 191) — teal makes clickable actions and the active page easy to identify.</span></div>
-        </div>
-        <div class="palette-item">
-          <span class="swatch swatch-text" aria-hidden="true"></span>
-          <div><strong>Primary text · #F3F4F6</strong><span>RGB (243, 244, 246) — near-white text provides strong contrast on the dark surfaces.</span></div>
-        </div>
+      <h2>Health concerns to consider</h2>
+      <div class="content-grid">
+        <article class="info-tile">
+          <h3>Unexpected weight loss</h3>
+          <p>An underweight result or a rapid change in weight can be associated with poor nutrition or an underlying condition. Seek medical advice if the change is unexplained or persistent.</p>
+        </article>
+        <article class="info-tile">
+          <h3>Metabolic health</h3>
+          <p>Higher BMI can be linked with type 2 diabetes, high blood pressure, heart disease, and sleep problems. Waist measurements and a clinician's assessment provide additional context.</p>
+        </article>
+        <article class="info-tile">
+          <h3>Bone and muscle health</h3>
+          <p>Very low body weight may increase the risk of nutrient deficiencies, low bone density, and loss of muscle. Gradual, nourishing changes are safer than crash diets.</p>
+        </article>
+        <article class="info-tile">
+          <h3>Movement and daily symptoms</h3>
+          <p>Breathlessness, joint pain, poor sleep, or major fatigue should not be dismissed as a normal result of weight. Discuss recurring symptoms with a healthcare professional.</p>
+        </article>
       </div>
 
-      <h2>Why these category colors?</h2>
-      <p>Muted yellow, green, orange, and rose tones distinguish the four result states. They are paired with explicit text labels, so meaning does not depend on color alone. The palette uses the same category mapping in the result badge and reference table.</p>
-      <div class="palette-list">
-        <div class="palette-item">
-          <span class="swatch swatch-underweight" aria-hidden="true"></span>
-          <div><strong>Underweight · warm yellow</strong><span>Background RGB (59, 53, 27) — a quiet caution tone, not an alarm.</span></div>
-        </div>
-        <div class="palette-item">
-          <span class="swatch swatch-normal" aria-hidden="true"></span>
-          <div><strong>Normal range · green</strong><span>Background RGB (22, 57, 47) — the positive state uses a restrained green.</span></div>
-        </div>
-        <div class="palette-item">
-          <span class="swatch swatch-overweight" aria-hidden="true"></span>
-          <div><strong>Overweight · orange</strong><span>Background RGB (69, 48, 27) — a distinct intermediate state with no change to the text label.</span></div>
-        </div>
-        <div class="palette-item">
-          <span class="swatch swatch-obese" aria-hidden="true"></span>
-          <div><strong>Obesity · rose</strong><span>Background RGB (69, 31, 43) — marks the highest band while remaining within the muted dark palette.</span></div>
-        </div>
-      </div>
-      <p class="disclaimer">Color values are specified as hexadecimal in the stylesheet; the RGB values above are the equivalent channel values for explaining the design decisions.</p>
+      <h2>How to build a healthier lifestyle</h2>
+      <ul>
+        <li>Choose regular, balanced meals with vegetables, fruit, whole grains, protein, and healthy fats.</li>
+        <li>Aim for regular movement such as 150 minutes of moderate activity per week, plus strength training on two or more days.</li>
+        <li>Sleep 7–9 hours when possible and keep a consistent sleep routine.</li>
+        <li>Use gradual changes you can maintain instead of rapid weight-loss methods or extreme restrictions.</li>
+        <li>Ask a doctor or registered dietitian for personal guidance, especially when managing a medical condition or taking medication.</li>
+      </ul>
+      <p class="disclaimer">BMI is only a general screening measure. It cannot assess fitness, body composition, or individual disease risk by itself.</p>
     </main>
     <footer class="page-footer">Balance BMI · method and design notes</footer>
   </div>
